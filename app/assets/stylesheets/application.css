@@ -492,10 +492,24 @@ html[data-theme] .text-emerald-700 { color: var(--ok-ink); }
 html[data-theme] .border-rose-300 { border-color: var(--bad-line); }
 html[data-theme] .text-rose-600 { color: var(--bad-ink); }
 
-html[data-theme] .bg-amber-50 { background-color: var(--warn-bg); }
+html[data-theme] .bg-amber-50 { background-color: color-mix(in srgb, var(--warn-ink) 14%, var(--surface)); }
 html[data-theme] .border-amber-300 { border-color: var(--warn-line); }
 html[data-theme] .text-amber-700,
 html[data-theme] .text-amber-800 { color: var(--warn-ink); }
+
+/* ---------- semantic states: theme-aware soft fills & borders ----------
+ * Status chips (difficulty, resolved, blank) mix their semantic ink into the
+ * current surface, so they stay legible on every atmosphere instead of
+ * collapsing to a fixed Tailwind tint that fights dark canvases.
+ */
+html[data-theme] .bg-emerald-50 { background-color: color-mix(in srgb, var(--ok-ink) 14%, var(--surface)); }
+html[data-theme] .bg-rose-50    { background-color: color-mix(in srgb, var(--bad-ink) 14%, var(--surface)); }
+html[data-theme] .border-emerald-200 { border-color: color-mix(in srgb, var(--ok-ink) 38%, transparent); }
+html[data-theme] .border-rose-200    { border-color: color-mix(in srgb, var(--bad-ink) 38%, transparent); }
+html[data-theme] .border-amber-200   { border-color: color-mix(in srgb, var(--warn-ink) 38%, transparent); }
+html[data-theme] .text-emerald-800 { color: var(--ok-ink); }
+html[data-theme] .text-rose-700    { color: var(--bad-ink); }
+html[data-theme] .text-amber-600   { color: var(--warn-ink); }
 
 /* ---------- depth ---------- */
 

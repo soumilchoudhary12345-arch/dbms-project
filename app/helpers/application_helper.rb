@@ -71,7 +71,7 @@ module ApplicationHelper
   # Flattened palette presets (kept for backward compatibility and quick lookups).
   def theme_presets
     theme_collections.flat_map do |col|
-      col[:variants].map { |v| [v[:id], v[:name], v[:desc], v[:chips]] }
+      col[:variants].map { |v| [ v[:id], v[:name], v[:desc], v[:chips] ] }
     end
   end
 
@@ -90,6 +90,21 @@ module ApplicationHelper
   def topic_name(topic)
     key = topic.to_s.downcase
     TOPIC_NAMES[key] || topic.to_s.humanize
+  end
+
+  # Difficulty carries meaning — encode it in colour as well as the label, using
+  # the same success/warning/error roles the rest of the app already speaks.
+  DIFFICULTY_TONES = {
+    "easy"   => "border-emerald-200 bg-emerald-50 text-emerald-700",
+    "medium" => "border-amber-200 bg-amber-50 text-amber-700",
+    "hard"   => "border-rose-200 bg-rose-50 text-rose-700"
+  }.freeze
+
+  def difficulty_badge(difficulty)
+    key = difficulty.to_s.downcase
+    tone = DIFFICULTY_TONES.fetch(key, "border-slate-200 bg-slate-50 text-slate-600")
+    content_tag(:span, key.humanize,
+                class: "inline-flex items-center align-middle rounded-full border px-2 py-0.5 text-xs font-medium #{tone}")
   end
 
   def chapter_title(number)

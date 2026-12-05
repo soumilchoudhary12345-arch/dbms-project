@@ -42,13 +42,14 @@
     <% @attempts.each do |attempt| %>
       <% q = attempt.question %>
       <% times = @miss_counts[q.id].to_i %>
-      <article class="rounded-lg border border-rose-300 bg-white p-5">
+      <% resolved = attempt.resolved? %>
+      <article class="rounded-lg border <%= resolved ? "border-emerald-300" : "border-rose-300" %> bg-white p-5">
         <div class="mb-2 flex flex-wrap items-center justify-between gap-2">
-          <span class="text-sm font-semibold text-rose-600">
-            <%= attempt.skipped? ? "Skipped" : "Wrong" %><% if times > 1 %> · missed <%= times %> times<% end %>
+          <span class="text-sm font-semibold <%= resolved ? "text-emerald-600" : "text-rose-600" %>">
+            <%= resolved ? "Understood" : (attempt.skipped? ? "Skipped" : "Wrong") %><% if times > 1 %> · missed <%= times %> times<% end %>
           </span>
           <span class="text-xs text-slate-400">
-            <% if q.topic.present? %><%= topic_name(q.topic) %> · <% end %><%= q.difficulty.humanize %> · missed <%= attempt.created_at.strftime("%b %d, %Y") %>
+            <% if q.topic.present? %><%= topic_name(q.topic) %> · <% end %><%= difficulty_badge(q.difficulty) %> · missed <%= attempt.created_at.strftime("%b %d, %Y") %>
           </span>
         </div>
 
